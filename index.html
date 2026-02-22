@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>US GOVERMENT OFFICIAL SITE</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Consolas", "Courier New", monospace;
+      background: radial-gradient(circle at top, #111 0, #000 55%);
+      color: #0f0;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .seal-bg {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      opacity: 0.05;
+      font-size: 16vw;
+      font-weight: 900;
+      letter-spacing: 0.15em;
+      color: #0ff;
+      text-shadow: 0 0 40px #0ff;
+      text-align: center;
+    }
+
+    .terminal {
+      position: relative;
+      width: 80vw;
+      max-width: 1100px;
+      height: 80vh;
+      background: rgba(0, 0, 0, 0.9);
+      border: 2px solid #0f0;
+      box-shadow: 0 0 25px #0f0;
+      display: flex;
+      flex-direction: column;
+      padding: 10px;
+      overflow: hidden;
+    }
+
+    .terminal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+      color: #0f0;
+      font-size: 12px;
+    }
+
+    .lights {
+      display: flex;
+      gap: 6px;
+    }
+
+    .light {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #400;
+      box-shadow: 0 0 5px #400;
+    }
+
+    .light.yellow {
+      background: #ff0;
+      box-shadow: 0 0 8px #ff0;
+    }
+
+    .light.green {
+      background: #0f0;
+      box-shadow: 0 0 8px #0f0;
+    }
+
+    .tagline {
+      font-size: 10px;
+      opacity: 0.7;
+    }
+
+    .terminal-body {
+      flex: 1;
+      overflow-y: auto;
+      padding-right: 4px;
+      scrollbar-width: thin;
+      scrollbar-color: #0f0 #000;
+    }
+
+    .terminal-body::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    .terminal-body::-webkit-scrollbar-track {
+      background: #000;
+    }
+
+    .terminal-body::-webkit-scrollbar-thumb {
+      background: #0f0;
+    }
+
+    .line {
+      margin: 2px 0;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .warning {
+      color: #f33;
+    }
+
+    .input-line {
+      display: flex;
+      align-items: center;
+      margin-top: 4px;
+    }
+
+    .prompt {
+      color: #0f0;
+    }
+
+    #input {
+      flex: 1;
+      background: transparent;
+      border: none;
+      outline: none;
+      color: #0f0;
+      font: inherit;
+    }
+
+    .cursor {
+      width: 8px;
+      height: 16px;
+      background: #0f0;
+      margin-left: 2px;
+      animation: blink 1s step-start infinite;
+    }
+
+    @keyframes blink {
+      50% { opacity: 0; }
+    }
+
+    .video-panel {
+      margin-top: 8px;
+      border-top: 1px solid #0f0;
+      padding-top: 6px;
+    }
+
+    .video-title {
+      font-size: 11px;
+      color: #0f0;
+      margin-bottom: 4px;
+    }
+
+    .thumb {
+      width: 100%;
+      border: 1px solid #0f0;
+      cursor: pointer;
+      display: block;
+    }
+
+    .thumb:hover {
+      box-shadow: 0 0 10px #0f0;
+    }
+
+    .bing-label {
+      font-size: 10px;
+      color: #0ff;
+      margin-top: 2px;
+      text-align: right;
+      opacity: 0.8;
+    }
+
+    iframe {
+      width: 100%;
+      height: 240px;
+      border: 1px solid #0f0;
+    }
+
+    @media (max-width: 800px) {
+      .terminal {
+        width: 95vw;
+        height: 85vh;
+      }
+      iframe {
+        height: 200px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="seal-bg">US GOV</div>
+
+  <div class="terminal">
+    <div class="terminal-header">
+      <div class="lights">
+        <div class="light"></div>
+        <div class="light yellow"></div>
+        <div class="light green"></div>
+      </div>
+      <div>UNITED STATES GOVERNMENT // SIMULATED OPERATIONS TERMINAL</div>
+      <div class="tagline">bing.watch.com // TRAINING FEED</div>
+    </div>
+
+    <div id="output" class="terminal-body">
+      <div class="line">*** US GOV SIMULATED MILITARY CONSOLE ***</div>
+      <div class="line">Classification: UNCLASSIFIED // TRAINING ONLY</div>
+      <div class="line warning">All actions are fictional. No real systems are accessed or controlled.</div>
+      <div class="line">Type <span class="prompt">cmds</span> to list available commands.</div>
+    </div>
+
+    <div class="input-line">
+      <span class="prompt">C:\USGOV\bing.watch\SIM&gt;</span>&nbsp;
+      <input id="input" autocomplete="off" />
+      <div class="cursor"></div>
+    </div>
+
+    <div class="video-panel" id="video-panel" style="display:none;">
+      <div class="video-title" id="video-title"></div>
+      <div id="video-container"></div>
+      <div class="bing-label">SOURCE: BING WATCH.COM</div>
+    </div>
+  </div>
+
+  <script>
+    const outputEl = document.getElementById("output");
+    const inputEl = document.getElementById("input");
+    const videoPanel = document.getElementById("video-panel");
+    const videoTitle = document.getElementById("video-title");
+    const videoContainer = document.getElementById("video-container");
+
+    let awaitingMissileCount = false;
+
+    // Store video IDs only
+    const commandVideos = {
+      "operation afghanistan": {
+        title: "Operation Afghanistan – documentary/news footage",
+        id: "2Yt6raj-S1M"
+      },
+      "declare ww3": {
+        title: "Global conflict scenario analysis",
+        id: "wAOldLWIDSM"
+      },
+      "missiles launch": {
+        title: "Missile launch test footage",
+        id: "FzU8sSKq0xY"
+      },
+      "status": {
+        title: "Military status briefing",
+        id: "9Auq9mYxFEE"
+      },
+      "satellite feed": {
+        title: "Earth from orbit – satellite imagery",
+        id: "DDU-rZs-Ic4"
+      },
+      "drone recon": {
+        title: "Aerial reconnaissance training",
+        id: "y6120QOlsfU"
+      },
+      "navy fleet": {
+        title: "Carrier group at sea",
+        id: "9Auq9mYxFEE"
+      },
+      "air patrol": {
+        title: "Fighter jet patrol footage",
+        id: "VYOjWnS4cMY"
+      },
+      "spec ops": {
+        title: "Special operations training",
+        id: "3GwjfUFyY6M"
+      },
+      "cyber scan": {
+        title: "Cyber defense overview",
+        id: "hY7m5jjJ9mM"
+      },
+      "intel brief": {
+        title: "Intelligence briefing session",
+        id: "kXYiU_JCYtU"
+      },
+      "logistics": {
+        title: "Military logistics documentary",
+        id: "e-ORhEE9VVg"
+      },
+      "training": {
+        title: "Boot camp training montage",
+        id: "fJ9rUzIMcZQ"
+      },
+      "alert level": {
+        title: "Defense readiness explanation",
+        id: "ktvTqknDobU"
+      },
+      "debrief": {
+        title: "Mission debrief session",
+        id: "Zi_XLOBDo_Y"
+      }
+    };
+
+    const helpText = [
+      "Available commands:",
+      "  cmds               - show this command list",
+      "  Operation Afghanistan - simulate deployment and show footage",
+      "  Declare ww3        - simulate global war declaration",
+      "  missiles launch    - begin missile launch sequence (then type a number)",
+      "  status             - show system status",
+      "  satellite feed     - show simulated satellite imagery",
+      "  drone recon        - start drone reconnaissance",
+      "  navy fleet         - display carrier group status",
+      "  air patrol         - launch air patrol",
+      "  spec ops           - deploy special operations team",
+      "  cyber scan         - run cyber defense scan",
+      "  intel brief        - open intelligence briefing",
+      "  logistics          - show logistics overview",
+      "  training           - open training simulation",
+      "  alert level        - display alert level",
+      "  debrief            - open mission debrief",
+      "  clear              - clear the console"
+    ];
+
+    function printLine(text = "") {
+      const line = document.createElement("div");
+      line.className = "line";
+      line.textContent = text;
+      outputEl.appendChild(line);
+      outputEl.scrollTop = outputEl.scrollHeight;
+    }
+
+    function showThumbnailForCommand(cmdKey) {
+      const data = commandVideos[cmdKey];
+      if (!data) return;
+
+      const videoId = data.id;
+      const thumbUrl = `https://img.youtube.com/vi/${videoId}/maxresdefault.jpg`;
+
+      videoPanel.style.display = "block";
+      videoTitle.textContent = data.title + " (bing.watch.com)";
+
+      videoContainer.innerHTML = `
+        <img src="${thumbUrl}" alt="Video thumbnail"
+             class="thumb" id="video-thumb">
+      `;
+
+      const thumb = document.getElementById("video-thumb");
+      thumb.addEventListener("click", () => {
+        videoContainer.innerHTML = `
+          <iframe
+            src="https://www.youtube.com/embed/${videoId}?autoplay=1&rel=0"
+            title="Command Footage"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen></iframe>
+        `;
+      });
+    }
+
+    function handleCommand(raw) {
+      const input = raw.trim();
+      if (!input) return;
+
+      printLine("C:\\USGOV\\bing.watch\\SIM> " + input);
+
+      if (awaitingMissileCount) {
+        const n = parseInt(input, 10);
+        if (!isNaN(n) && n > 0) {
+          if (n === 1) {
+            printLine(">> missile launched.");
+          } else {
+            printLine(">> " + n + " missiles launched.");
+          }
+          awaitingMissileCount = false;
+          showThumbnailForCommand("missiles launch");
+        } else {
+          printLine(">> invalid amount. enter a positive number.");
+        }
+        return;
+      }
+
+      const cmdLower = input.toLowerCase();
+
+      switch (cmdLower) {
+        case "cmds":
+          helpText.forEach(t => printLine(t));
+          break;
+
+        case "operation afghanistan":
+          printLine(">> U.S Military Team Sent. (SIMULATION ONLY)");
+          showThumbnailForCommand("operation afghanistan");
+          break;
+
+        case "declare ww3":
+          printLine(">> DECLARED. Global conflict scenario initiated (SIMULATION ONLY).");
+          showThumbnailForCommand("declare ww3");
+          break;
+
+        case "missiles launch":
+          printLine(">> Launch sequence initiated.");
+          printLine(">> Amount:");
+          awaitingMissileCount = true;
+          break;
+
+        case "status":
+          printLine(">> SYSTEM STATUS: ONLINE");
+          printLine(">> THEATER: GLOBAL // MODE: TRAINING");
+          showThumbnailForCommand("status");
+          break;
+
+        case "satellite feed":
+          printLine(">> Routing SATCOM feed to main display...");
+          showThumbnailForCommand("satellite feed");
+          break;
+
+        case "drone recon":
+          printLine(">> Drone reconnaissance pattern uploaded.");
+          showThumbnailForCommand("drone recon");
+          break;
+
+        case "navy fleet":
+          printLine(">> Carrier Strike Group: GREEN // All ships accounted for.");
+          showThumbnailForCommand("navy fleet");
+          break;
+
+        case "air patrol":
+          printLine(">> Air patrol launched. CAP established.");
+          showThumbnailForCommand("air patrol");
+          break;
+
+        case "spec ops":
+          printLine(">> Special Operations team deployed to target zone.");
+          showThumbnailForCommand("spec ops");
+          break;
+
+        case "cyber scan":
+          printLine(">> Running cyber defense scan across simulated networks...");
+          showThumbnailForCommand("cyber scan");
+          break;
+
+        case "intel brief":
+          printLine(">> Opening intelligence briefing packet...");
+          showThumbnailForCommand("intel brief");
+          break;
+
+        case "logistics":
+          printLine(">> Logistics chain nominal. Supply lines stable.");
+          showThumbnailForCommand("logistics");
+          break;
+
+        case "training":
+          printLine(">> Loading training simulation environment...");
+          showThumbnailForCommand("training");
+          break;
+
+        case "alert level":
+          printLine(">> Current DEFCON (SIMULATED): 3");
+          showThumbnailForCommand("alert level");
+          break;
+
+        case "debrief":
+          printLine(">> Mission debrief initiated. Review all actions.");
+          showThumbnailForCommand("debrief");
+          break;
+
+        case "clear":
+          outputEl.innerHTML = "";
+          break;
+
+        default:
+          if (commandVideos[cmdLower]) {
+            printLine(">> Executing " + cmdLower + "...");
+            showThumbnailForCommand(cmdLower);
+          } else {
+            printLine(">> unknown command. type 'cmds' for list.");
+          }
+      }
+    }
+
+    inputEl.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        const value = inputEl.value;
+        inputEl.value = "";
+        handleCommand(value);
+      }
+    });
+
+    // focus input on load
+    window.addEventListener("load", () => {
+      inputEl.focus();
+    });
+  </script>
+</body>
+</html>
